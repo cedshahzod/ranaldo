@@ -1,0 +1,483 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CR7 - The Greatest of All Time</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700;800&display=swap');
+        
+        body {
+            font-family: 'Poppins', sans-serif;
+            scroll-behavior: smooth;
+            background-color: #0a0a0a;
+            color: white;
+        }
+
+        .cr7-gradient {
+            background: linear-gradient(135deg, #1e1e1e 0%, #000000 100%);
+        }
+
+        .gold-text {
+            background: linear-gradient(to right, #bf953f, #fcf6ba, #b38728, #fbf5b7, #aa771c);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .card-hover:hover {
+            transform: translateY(-10px);
+            transition: all 0.3s ease;
+            box-shadow: 0 10px 30px rgba(191, 149, 63, 0.3);
+        }
+
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #0a0a0a;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #bf953f;
+            border-radius: 10px;
+        }
+
+        #mobile-menu {
+            transition: transform 0.3s ease-in-out;
+        }
+        .menu-hidden {
+            transform: translateX(100%);
+        }
+    </style>
+</head>
+<body class="bg-black text-white overflow-x-hidden">
+
+    <!-- Navigatsiya -->
+    <nav class="fixed w-full z-50 bg-black/90 backdrop-blur-md border-b border-white/10">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-20">
+                <div class="flex items-center">
+                    <span class="text-3xl font-extrabold gold-text tracking-tighter cursor-pointer">CR7</span>
+                </div>
+                <!-- Desktop Menu -->
+                <div class="hidden md:block">
+                    <div class="ml-10 flex items-baseline space-x-8">
+                        <a href="#home" class="hover:text-yellow-500 px-3 py-2 transition font-medium">Asosiy</a>
+                        <a href="#about" class="hover:text-yellow-500 px-3 py-2 transition font-medium">Karyera</a>
+                        <a href="#stats" class="hover:text-yellow-500 px-3 py-2 transition font-medium">Statistika</a>
+                        <a href="#gallery" class="hover:text-yellow-500 px-3 py-2 transition font-medium">Galereya</a>
+                        <a href="#shop" class="hover:text-yellow-500 px-3 py-2 transition font-medium">Do'kon</a>
+                        <a href="#contact" class="bg-yellow-600 hover:bg-yellow-700 px-6 py-2 rounded-full transition font-bold shadow-lg shadow-yellow-600/20">Kontakt</a>
+                    </div>
+                </div>
+                <!-- Mobile Menu Button -->
+                <div class="md:hidden">
+                    <button id="mobile-menu-button" class="text-white hover:text-yellow-500 transition focus:outline-none">
+                        <i class="fas fa-bars text-2xl" id="menu-icon"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Mobile Side Menu Overlay -->
+    <div id="mobile-menu" class="fixed inset-0 z-[60] bg-black menu-hidden md:hidden">
+        <div class="flex justify-end p-6">
+            <button id="close-menu" class="text-white text-3xl">&times;</button>
+        </div>
+        <div class="flex flex-col items-center justify-center space-y-8 h-full -mt-20">
+            <a href="#home" class="mobile-link text-2xl font-bold hover:text-yellow-500">Asosiy</a>
+            <a href="#about" class="mobile-link text-2xl font-bold hover:text-yellow-500">Karyera</a>
+            <a href="#stats" class="mobile-link text-2xl font-bold hover:text-yellow-500">Statistika</a>
+            <a href="#gallery" class="mobile-link text-2xl font-bold hover:text-yellow-500">Galereya</a>
+            <a href="#shop" class="mobile-link text-2xl font-bold hover:text-yellow-500">Do'kon</a>
+            <a href="#contact" class="mobile-link bg-yellow-600 px-10 py-3 rounded-full text-xl font-bold">Kontakt</a>
+        </div>
+    </div>
+
+    <!-- Hero Sahifa -->
+    <header id="home" class="relative h-screen flex items-center justify-center overflow-hidden">
+        <div class="absolute inset-0 z-0">
+            <img src="https://images.unsplash.com/photo-1599305090598-fe179d501227?q=80&w=2069&auto=format&fit=crop" 
+                 class="w-full h-full object-cover opacity-50 scale-105" alt="Cristiano Ronaldo Background">
+            <div class="absolute inset-0 bg-gradient-to-b from-transparent via-black/60 to-black"></div>
+        </div>
+        
+        <div class="relative z-10 text-center px-4">
+            <h2 class="text-yellow-500 font-bold tracking-widest uppercase mb-4 animate-pulse">The G.O.A.T</h2>
+            <h1 class="text-6xl md:text-9xl font-black mb-6 uppercase italic tracking-tighter">Cristiano <br class="md:hidden"> <span class="gold-text">Ronaldo</span></h1>
+            <p class="text-lg md:text-2xl text-gray-300 max-w-3xl mx-auto mb-10 font-light leading-relaxed">
+                Tarixdagi eng buyuk futbolchi. Rekordlarni yangilovchi. Motivatsiya manbai. 
+            </p>
+            <div class="flex flex-col sm:flex-row gap-4 justify-center">
+                <a href="#stats" class="bg-white text-black px-10 py-4 rounded-sm font-bold uppercase tracking-tighter hover:bg-yellow-500 transition duration-300 flex items-center justify-center gap-2">
+                    <i class="fas fa-chart-line"></i> Statistikani ko'rish
+                </a>
+                <a href="#gallery" class="border border-white/30 backdrop-blur-sm px-10 py-4 rounded-sm font-bold uppercase tracking-tighter hover:bg-white hover:text-black transition duration-300 flex items-center justify-center gap-2">
+                    <i class="fas fa-images"></i> Media Galereya
+                </a>
+            </div>
+        </div>
+    </header>
+
+    <!-- Karyera Yo'li -->
+    <section id="about" class="py-24 bg-[#0a0a0a]">
+        <div class="max-w-7xl mx-auto px-4">
+            <div class="text-center mb-16">
+                <h2 class="text-4xl font-bold uppercase mb-4">Buyuk <span class="text-yellow-600">Sayohat</span></h2>
+                <div class="h-1 w-24 bg-yellow-600 mx-auto rounded-full"></div>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-6">
+                <!-- Sporting -->
+                <div class="card-hover bg-zinc-900/50 p-8 rounded-2xl border border-zinc-800 text-center">
+                    <div class="text-4xl mb-4">🇵🇹</div>
+                    <h3 class="text-xl font-bold mb-2">Sporting CP</h3>
+                    <p class="text-gray-400 text-sm italic">Barchasi boshlangan joy (2002-2003)</p>
+                </div>
+                <!-- Man Utd -->
+                <div class="card-hover bg-zinc-900/50 p-8 rounded-2xl border border-zinc-800 text-center">
+                    <div class="text-4xl mb-4">🏴󠁧󠁢󠁥󠁮󠁧󠁿</div>
+                    <h3 class="text-xl font-bold mb-2">Man Utd</h3>
+                    <p class="text-gray-400 text-sm italic">Yulduz bo'lib yetishdi (2003-2009)</p>
+                </div>
+                <!-- Real Madrid -->
+                <div class="card-hover bg-zinc-900/50 p-8 rounded-2xl border border-yellow-600/30 text-center relative overflow-hidden">
+                    <div class="absolute top-0 right-0 bg-yellow-600 text-[10px] px-2 py-1 font-bold">LEGEND</div>
+                    <div class="text-4xl mb-4">🇪🇸</div>
+                    <h3 class="text-xl font-bold mb-2 text-yellow-500">Real Madrid</h3>
+                    <p class="text-gray-400 text-sm italic">Afsonaviy davr (2009-2018)</p>
+                </div>
+                <!-- Juventus -->
+                <div class="card-hover bg-zinc-900/50 p-8 rounded-2xl border border-zinc-800 text-center">
+                    <div class="text-4xl mb-4">🇮🇹</div>
+                    <h3 class="text-xl font-bold mb-2">Juventus</h3>
+                    <p class="text-gray-400 text-sm italic">Italiya fathi (2018-2021)</p>
+                </div>
+                <!-- Al Nassr -->
+                <div class="card-hover bg-zinc-900/50 p-8 rounded-2xl border border-zinc-800 text-center">
+                    <div class="text-4xl mb-4">🇸🇦</div>
+                    <h3 class="text-xl font-bold mb-2">Al-Nassr</h3>
+                    <p class="text-gray-400 text-sm italic">Yangi chaqiriq (2023-Hozir)</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Statistika Section -->
+    <section id="stats" class="py-24 bg-zinc-950 relative overflow-hidden">
+        <div class="absolute top-0 right-0 opacity-10 pointer-events-none uppercase text-[200px] font-black italic -mr-40 select-none">
+            CR7
+        </div>
+        <div class="max-w-7xl mx-auto px-4 relative z-10">
+            <div class="flex flex-col md:flex-row items-center gap-12">
+                <div class="w-full md:w-1/2">
+                    <h2 class="text-5xl font-black uppercase mb-8 leading-tight">Raqamlar <br><span class="gold-text">Yolg'on Gapirmaydi</span></h2>
+                    <div class="space-y-8">
+                        <div class="relative pt-1">
+                            <div class="flex mb-2 items-center justify-between">
+                                <div class="flex items-center gap-2">
+                                    <i class="fas fa-futbol text-yellow-600"></i>
+                                    <span class="text-xs font-semibold uppercase">Gollar</span>
+                                </div>
+                                <div class="text-right"><span class="text-sm font-black text-yellow-600">900+</span></div>
+                            </div>
+                            <div class="overflow-hidden h-3 mb-4 text-xs flex rounded-full bg-zinc-800">
+                                <div style="width:95%" class="shadow-none flex flex-col text-center whitespace-nowrap text-white justify-center bg-yellow-600 transition-all duration-1000"></div>
+                            </div>
+                        </div>
+                        <div class="relative pt-1">
+                            <div class="flex mb-2 items-center justify-between">
+                                <div class="flex items-center gap-2">
+                                    <i class="fas fa-trophy text-blue-500"></i>
+                                    <span class="text-xs font-semibold uppercase">UCL Titullari</span>
+                                </div>
+                                <div class="text-right"><span class="text-sm font-black text-blue-500">5 Karra</span></div>
+                            </div>
+                            <div class="overflow-hidden h-3 mb-4 text-xs flex rounded-full bg-zinc-800">
+                                <div style="width:85%" class="shadow-none flex flex-col text-center whitespace-nowrap text-white justify-center bg-blue-600 transition-all duration-1000"></div>
+                            </div>
+                        </div>
+                        <div class="relative pt-1">
+                            <div class="flex mb-2 items-center justify-between">
+                                <div class="flex items-center gap-2">
+                                    <i class="fas fa-medal text-red-500"></i>
+                                    <span class="text-xs font-semibold uppercase">Oltin To'plar</span>
+                                </div>
+                                <div class="text-right"><span class="text-sm font-black text-red-500">5 Karra</span></div>
+                            </div>
+                            <div class="overflow-hidden h-3 mb-4 text-xs flex rounded-full bg-zinc-800">
+                                <div style="width:80%" class="shadow-none flex flex-col text-center whitespace-nowrap text-white justify-center bg-red-600 transition-all duration-1000"></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="w-full md:w-1/2 grid grid-cols-2 gap-4">
+                    <div class="bg-zinc-900/80 backdrop-blur-sm p-10 rounded-3xl text-center border border-zinc-800 group hover:border-yellow-600/50 transition">
+                        <div class="text-5xl font-black mb-2 gold-text group-hover:scale-110 transition">1200+</div>
+                        <div class="text-gray-400 uppercase tracking-widest text-xs">O'yinlar</div>
+                    </div>
+                    <div class="bg-zinc-900/80 backdrop-blur-sm p-10 rounded-3xl text-center border border-zinc-800 group hover:border-yellow-600/50 transition">
+                        <div class="text-5xl font-black mb-2 gold-text group-hover:scale-110 transition">250+</div>
+                        <div class="text-gray-400 uppercase tracking-widest text-xs">Assistlar</div>
+                    </div>
+                    <div class="bg-zinc-900/80 backdrop-blur-sm p-10 rounded-3xl text-center border border-zinc-800 group hover:border-yellow-600/50 transition">
+                        <div class="text-5xl font-black mb-2 gold-text group-hover:scale-110 transition">33</div>
+                        <div class="text-gray-400 uppercase tracking-widest text-xs">Troffeylar</div>
+                    </div>
+                    <div class="bg-zinc-900/80 backdrop-blur-sm p-10 rounded-3xl text-center border border-zinc-800 group hover:border-yellow-600/50 transition">
+                        <div class="text-5xl font-black mb-2 gold-text group-hover:scale-110 transition">∞</div>
+                        <div class="text-gray-400 uppercase tracking-widest text-xs">Iroda</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Galereya -->
+    <section id="gallery" class="py-24 bg-black">
+        <div class="max-w-7xl mx-auto px-4">
+            <h2 class="text-4xl font-black uppercase mb-12 text-center italic">Media <span class="text-yellow-600">Arxiv</span></h2>
+            
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+                <div class="md:col-span-2 group relative overflow-hidden rounded-2xl h-[500px]">
+                    <img src="https://images.unsplash.com/photo-1540747913346-19e32dc3e97e?q=80&w=1973&auto=format&fit=crop" class="w-full h-full object-cover transition duration-700 group-hover:scale-110" alt="Training">
+                    <div class="absolute inset-0 bg-gradient-to-t from-black/80 to-transparent flex items-end p-8 opacity-0 group-hover:opacity-100 transition">
+                        <div>
+                            <p class="text-yellow-500 font-bold">Mashg'ulotlar</p>
+                            <h4 class="text-xl font-bold uppercase">Har doim birinchi</h4>
+                        </div>
+                    </div>
+                </div>
+                <div class="space-y-4">
+                    <div class="group relative overflow-hidden rounded-2xl h-[242px]">
+                        <img src="https://images.unsplash.com/photo-1518091043644-c1d4457512c6?q=80&w=1931&auto=format&fit=crop" class="w-full h-full object-cover transition duration-500 group-hover:scale-110" alt="Field">
+                        <div class="absolute inset-0 bg-black/40 flex items-center justify-center opacity-0 group-hover:opacity-100 transition">
+                            <i class="fas fa-play-circle text-5xl text-white"></i>
+                        </div>
+                    </div>
+                    <div class="group relative overflow-hidden rounded-2xl h-[242px]">
+                        <img src="https://images.unsplash.com/photo-1574629810360-7efbbe195018?q=80&w=2093&auto=format&fit=crop" class="w-full h-full object-cover transition duration-500 group-hover:scale-110" alt="Match">
+                        <div class="absolute inset-0 bg-yellow-600/40 flex items-center justify-center opacity-0 group-hover:opacity-100 transition">
+                            <i class="fas fa-camera text-4xl text-white"></i>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Do'kon -->
+    <section id="shop" class="py-24 bg-zinc-900/50">
+        <div class="max-w-7xl mx-auto px-4">
+            <div class="flex flex-col md:flex-row justify-between items-center mb-12 gap-4">
+                <div class="text-center md:text-left">
+                    <h2 class="text-4xl font-black uppercase mb-2">CR7 <span class="text-yellow-600">Collections</span></h2>
+                    <p class="text-gray-400">Cheklangan miqdordagi eksklyuziv mahsulotlar</p>
+                </div>
+                <a href="#" class="bg-white/5 border border-white/10 px-8 py-3 rounded-full hover:bg-white hover:text-black transition font-bold uppercase text-sm">Barcha mahsulotlar</a>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8">
+                <!-- Item 1 -->
+                <div class="group">
+                    <div class="relative bg-zinc-800 aspect-square rounded-3xl overflow-hidden mb-4 border border-zinc-700 group-hover:border-yellow-600/50 transition">
+                        <div class="absolute inset-0 flex items-center justify-center opacity-20 group-hover:opacity-40 transition scale-150">
+                            <i class="fas fa-tshirt text-[150px]"></i>
+                        </div>
+                        <div class="absolute bottom-4 left-4 right-4">
+                            <button class="w-full bg-yellow-600 text-white py-3 rounded-xl opacity-0 group-hover:opacity-100 translate-y-4 group-hover:translate-y-0 transition-all duration-300 font-bold">SAVATGA QO'SHISH</button>
+                        </div>
+                    </div>
+                    <h3 class="font-bold text-lg">CR7 Match Jersey</h3>
+                    <p class="text-yellow-600 font-bold">$120.00</p>
+                </div>
+                <!-- Item 2 -->
+                <div class="group">
+                    <div class="relative bg-zinc-800 aspect-square rounded-3xl overflow-hidden mb-4 border border-zinc-700 group-hover:border-yellow-600/50 transition">
+                        <div class="absolute inset-0 flex items-center justify-center opacity-20 group-hover:opacity-40 transition scale-150">
+                            <i class="fas fa-shoe-prints text-[150px]"></i>
+                        </div>
+                        <div class="absolute bottom-4 left-4 right-4">
+                            <button class="w-full bg-yellow-600 text-white py-3 rounded-xl opacity-0 group-hover:opacity-100 translate-y-4 group-hover:translate-y-0 transition-all duration-300 font-bold">SAVATGA QO'SHISH</button>
+                        </div>
+                    </div>
+                    <h3 class="font-bold text-lg">Limited Edition Cleats</h3>
+                    <p class="text-yellow-600 font-bold">$350.00</p>
+                </div>
+                <!-- Item 3 -->
+                <div class="group">
+                    <div class="relative bg-zinc-800 aspect-square rounded-3xl overflow-hidden mb-4 border border-zinc-700 group-hover:border-yellow-600/50 transition">
+                        <div class="absolute inset-0 flex items-center justify-center opacity-20 group-hover:opacity-40 transition scale-150">
+                            <i class="fas fa-clock text-[150px]"></i>
+                        </div>
+                        <div class="absolute bottom-4 left-4 right-4">
+                            <button class="w-full bg-yellow-600 text-white py-3 rounded-xl opacity-0 group-hover:opacity-100 translate-y-4 group-hover:translate-y-0 transition-all duration-300 font-bold">SAVATGA QO'SHISH</button>
+                        </div>
+                    </div>
+                    <h3 class="font-bold text-lg">CR7 Chrono Watch</h3>
+                    <p class="text-yellow-600 font-bold">$950.00</p>
+                </div>
+                <!-- Item 4 -->
+                <div class="group">
+                    <div class="relative bg-zinc-800 aspect-square rounded-3xl overflow-hidden mb-4 border border-zinc-700 group-hover:border-yellow-600/50 transition">
+                        <div class="absolute inset-0 flex items-center justify-center opacity-20 group-hover:opacity-40 transition scale-150">
+                            <i class="fas fa-tint text-[150px]"></i>
+                        </div>
+                        <div class="absolute bottom-4 left-4 right-4">
+                            <button class="w-full bg-yellow-600 text-white py-3 rounded-xl opacity-0 group-hover:opacity-100 translate-y-4 group-hover:translate-y-0 transition-all duration-300 font-bold">SAVATGA QO'SHISH</button>
+                        </div>
+                    </div>
+                    <h3 class="font-bold text-lg">CR7 Signature Perfume</h3>
+                    <p class="text-yellow-600 font-bold">$85.00</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Kontakt -->
+    <section id="contact" class="py-24 bg-black border-t border-zinc-800">
+        <div class="max-w-7xl mx-auto px-4">
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-16">
+                <div class="flex flex-col justify-center">
+                    <h2 class="text-6xl font-black uppercase mb-8 gold-text italic leading-none">Biz Bilan <br> Aloqa</h2>
+                    <p class="text-gray-400 text-lg mb-10 max-w-md">
+                        Savollaringiz bormi? CR7 jamoasi bilan bog'laning yoki yangiliklar uchun ijtimoiy tarmoqlarga obuna bo'ling.
+                    </p>
+                    <div class="space-y-6">
+                        <div class="flex items-center gap-4 text-zinc-400">
+                            <div class="w-12 h-12 rounded-full bg-zinc-900 flex items-center justify-center text-yellow-600">
+                                <i class="fas fa-envelope"></i>
+                            </div>
+                            <span>info@cr7.com</span>
+                        </div>
+                        <div class="flex items-center gap-4 text-zinc-400">
+                            <div class="w-12 h-12 rounded-full bg-zinc-900 flex items-center justify-center text-yellow-600">
+                                <i class="fas fa-location-dot"></i>
+                            </div>
+                            <span>Funchal, Madeira, Portugal</span>
+                        </div>
+                    </div>
+                    <div class="flex gap-4 mt-12">
+                        <a href="#" class="w-12 h-12 rounded-full bg-zinc-900 border border-zinc-800 flex items-center justify-center hover:bg-yellow-600 hover:text-white transition group">
+                            <i class="fab fa-instagram text-xl group-hover:scale-110"></i>
+                        </a>
+                        <a href="#" class="w-12 h-12 rounded-full bg-zinc-900 border border-zinc-800 flex items-center justify-center hover:bg-yellow-600 hover:text-white transition group">
+                            <i class="fab fa-twitter text-xl group-hover:scale-110"></i>
+                        </a>
+                        <a href="#" class="w-12 h-12 rounded-full bg-zinc-900 border border-zinc-800 flex items-center justify-center hover:bg-yellow-600 hover:text-white transition group">
+                            <i class="fab fa-facebook text-xl group-hover:scale-110"></i>
+                        </a>
+                    </div>
+                </div>
+                <div class="bg-zinc-900/50 p-10 rounded-[40px] border border-zinc-800 backdrop-blur-sm shadow-2xl">
+                    <form class="space-y-6">
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                            <div>
+                                <label class="block text-xs font-bold uppercase mb-2 tracking-widest text-zinc-500">Ism</label>
+                                <input type="text" class="w-full bg-black/50 border border-zinc-800 p-4 rounded-2xl focus:outline-none focus:border-yellow-600 transition" placeholder="Ismingiz...">
+                            </div>
+                            <div>
+                                <label class="block text-xs font-bold uppercase mb-2 tracking-widest text-zinc-500">Email</label>
+                                <input type="email" class="w-full bg-black/50 border border-zinc-800 p-4 rounded-2xl focus:outline-none focus:border-yellow-600 transition" placeholder="Emailingiz...">
+                            </div>
+                        </div>
+                        <div>
+                            <label class="block text-xs font-bold uppercase mb-2 tracking-widest text-zinc-500">Mavzu</label>
+                            <input type="text" class="w-full bg-black/50 border border-zinc-800 p-4 rounded-2xl focus:outline-none focus:border-yellow-600 transition" placeholder="Qanday masala?">
+                        </div>
+                        <div>
+                            <label class="block text-xs font-bold uppercase mb-2 tracking-widest text-zinc-500">Xabar</label>
+                            <textarea rows="4" class="w-full bg-black/50 border border-zinc-800 p-4 rounded-2xl focus:outline-none focus:border-yellow-600 transition" placeholder="Sizning xabaringiz..."></textarea>
+                        </div>
+                        <button type="button" class="w-full bg-yellow-600 hover:bg-yellow-700 py-5 rounded-2xl font-black uppercase tracking-widest transition-all hover:scale-[1.02] active:scale-95 shadow-lg shadow-yellow-600/30">
+                            XABARNI YUBORISH
+                        </button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-[#050505] py-20 border-t border-zinc-900">
+        <div class="max-w-7xl mx-auto px-4 text-center">
+            <div class="text-5xl font-black gold-text mb-8 italic tracking-tighter">RONALDO</div>
+            <div class="flex flex-wrap justify-center gap-8 text-xs font-bold text-zinc-600 uppercase tracking-[0.2em] mb-12">
+                <a href="#" class="hover:text-yellow-600 transition">Asosiy</a>
+                <a href="#" class="hover:text-yellow-600 transition">Karyera</a>
+                <a href="#" class="hover:text-yellow-600 transition">Do'kon</a>
+                <a href="#" class="hover:text-yellow-600 transition">Maxfiylik</a>
+            </div>
+            <p class="text-[10px] text-zinc-800 max-w-md mx-auto leading-loose">
+                &copy; 2024 CR7 DIGITAL MEDIA. Barcha huquqlar himoyalangan. Ushbu sayt Krishtianu Ronaldu muxlislari uchun tayyorlangan.
+            </p>
+        </div>
+    </footer>
+
+    <!-- SIUUU Floating Action -->
+    <button onclick="playSiu()" class="fixed bottom-8 right-8 bg-yellow-600 w-20 h-20 rounded-full flex flex-col items-center justify-center shadow-2xl hover:scale-110 hover:rotate-12 transition-all active:scale-90 z-[70] group">
+        <span class="text-[10px] font-bold group-hover:scale-125 transition">GOAT</span>
+        <span class="font-black text-xl">SIUUU!</span>
+    </button>
+
+    <script>
+        // Mobil menyu funksionalligi
+        const mobileMenuBtn = document.getElementById('mobile-menu-button');
+        const closeMenuBtn = document.getElementById('close-menu');
+        const mobileMenu = document.getElementById('mobile-menu');
+        const mobileLinks = document.querySelectorAll('.mobile-link');
+
+        const toggleMenu = () => {
+            mobileMenu.classList.toggle('menu-hidden');
+            document.body.classList.toggle('overflow-hidden');
+        };
+
+        mobileMenuBtn.addEventListener('click', toggleMenu);
+        closeMenuBtn.addEventListener('click', toggleMenu);
+
+        mobileLinks.forEach(link => {
+            link.addEventListener('click', toggleMenu);
+        });
+
+        // SIUUU Effect
+        function playSiu() {
+            // Visual feedback
+            const overlay = document.createElement('div');
+            overlay.className = 'fixed inset-0 bg-yellow-600/20 z-[100] pointer-events-none animate-ping';
+            document.body.appendChild(overlay);
+            setTimeout(() => overlay.remove(), 400);
+
+            // Toast message
+            const toast = document.createElement('div');
+            toast.className = 'fixed top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 bg-white text-black px-12 py-6 rounded-full font-black text-5xl z-[110] animate-bounce shadow-2xl';
+            toast.innerText = 'SIUUUUUUUU!';
+            document.body.appendChild(toast);
+            setTimeout(() => toast.remove(), 1000);
+        }
+
+        // Scroll Reveal Effect
+        const observerOptions = {
+            threshold: 0.1
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.style.opacity = '1';
+                    entry.target.style.transform = 'translateY(0)';
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('section, header').forEach(el => {
+            el.style.opacity = '0';
+            el.style.transform = 'translateY(30px)';
+            el.style.transition = 'all 0.8s ease-out';
+            observer.observe(el);
+        });
+    </script>
+</body>
+</html>

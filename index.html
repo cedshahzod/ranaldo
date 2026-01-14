@@ -1,0 +1,436 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CR7 - RGB THE GOAT</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Syncopate:wght@400;700&family=Poppins:wght@200;400;600;800&display=swap');
+        
+        :root {
+            --rainbow-speed: 5s;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            background-color: #020202;
+            color: white;
+            overflow-x: hidden;
+        }
+
+        .font-sync { font-family: 'Syncopate', sans-serif; }
+
+        /* Kamalak Rangli Yozuv Animatsiyasi */
+        .rainbow-text {
+            background: linear-gradient(
+                to right, 
+                #ff0000, #ff7f00, #ffff00, #00ff00, #0000ff, #4b0082, #8f00ff, #ff0000
+            );
+            background-size: 400% auto;
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            animation: rainbow_animation var(--rainbow-speed) linear infinite;
+        }
+
+        /* Border uchun kamalak effekti */
+        .rainbow-border {
+            position: relative;
+            border: 2px solid transparent;
+            background: linear-gradient(#050505, #050505) padding-box,
+                        linear-gradient(to right, #ff0000, #00ff00, #0000ff, #ff0000) border-box;
+            background-size: 400% 400%;
+            animation: rainbow_animation var(--rainbow-speed) linear infinite;
+        }
+
+        @keyframes rainbow_animation {
+            0% { background-position: 0% 50%; }
+            100% { background-position: 100% 50%; }
+        }
+
+        .page-transition {
+            animation: fadeIn 0.8s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; filter: blur(10px); transform: scale(0.95); }
+            to { opacity: 1; filter: blur(0); transform: scale(1); }
+        }
+
+        .img-grid-item {
+            position: relative;
+            overflow: hidden;
+            border-radius: 20px;
+            aspect-ratio: 3/4;
+            cursor: pointer;
+            border: 1px solid rgba(255,255,255,0.1);
+        }
+
+        .img-grid-item img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 1s cubic-bezier(0.19, 1, 0.22, 1);
+        }
+
+        .img-grid-item:hover img {
+            transform: scale(1.15) rotate(2deg);
+        }
+
+        /* Nav Link Style */
+        .nav-link {
+            position: relative;
+            transition: 0.3s;
+            color: #888;
+        }
+
+        .nav-link:hover {
+            color: #fff;
+        }
+
+        .active-link {
+            color: #fff;
+        }
+
+        .active-link::after {
+            content: '';
+            position: absolute;
+            bottom: -8px;
+            left: 0;
+            width: 100%;
+            height: 3px;
+            background: linear-gradient(to right, #ff0000, #00ff00, #0000ff);
+            background-size: 200% auto;
+            animation: rainbow_animation 2s linear infinite;
+        }
+
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar { width: 8px; }
+        ::-webkit-scrollbar-track { background: #000; }
+        ::-webkit-scrollbar-thumb { 
+            background: linear-gradient(to bottom, #ff0000, #0000ff);
+            border-radius: 10px; 
+        }
+
+        .siuu-btn {
+            background: linear-gradient(45deg, #ff0000, #ff7f00, #ffff00, #00ff00, #0000ff);
+            background-size: 300% 300%;
+            animation: rainbow_animation 3s linear infinite;
+            box-shadow: 0 0 30px rgba(255, 0, 0, 0.5);
+        }
+
+        .glass-card {
+            background: rgba(255, 255, 255, 0.03);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+    </style>
+</head>
+<body class="antialiased">
+
+    <!-- Navigatsiya -->
+    <nav class="fixed w-full z-[100] bg-black/80 backdrop-blur-2xl border-b border-white/10">
+        <div class="max-w-7xl mx-auto px-6">
+            <div class="flex items-center justify-between h-24">
+                <div class="flex items-center">
+                    <span class="text-4xl font-sync font-bold rainbow-text tracking-tighter cursor-pointer" onclick="showPage('home')">CR7</span>
+                </div>
+                
+                <div class="hidden lg:flex space-x-10 text-[10px] uppercase font-black tracking-[0.3em]">
+                    <a href="javascript:void(0)" onclick="showPage('home')" class="nav-link active-link" id="nav-home">Asosiy</a>
+                    <a href="javascript:void(0)" onclick="showPage('career')" class="nav-link" id="nav-career">Karyera</a>
+                    <a href="javascript:void(0)" onclick="showPage('media')" class="nav-link" id="nav-media">Media Galereya</a>
+                    <a href="javascript:void(0)" onclick="showPage('shop')" class="nav-link" id="nav-shop">Do'kon</a>
+                    <a href="javascript:void(0)" onclick="showPage('contact')" class="nav-link" id="nav-contact">Kontakt</a>
+                </div>
+
+                <div class="lg:hidden">
+                    <button onclick="toggleMobileMenu()" class="text-white text-2xl">
+                        <i class="fas fa-bars"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Mobil Menyu -->
+    <div id="mobileMenu" class="fixed inset-0 bg-black/95 z-[110] flex flex-col items-center justify-center space-y-10 hidden backdrop-blur-xl">
+        <button onclick="toggleMobileMenu()" class="absolute top-8 right-8 text-5xl">&times;</button>
+        <a href="#" onclick="showPage('home'); toggleMobileMenu()" class="text-4xl font-black rainbow-text">ASOSIY</a>
+        <a href="#" onclick="showPage('career'); toggleMobileMenu()" class="text-4xl font-black rainbow-text">KARYERA</a>
+        <a href="#" onclick="showPage('media'); toggleMobileMenu()" class="text-4xl font-black rainbow-text">MEDIA</a>
+        <a href="#" onclick="showPage('shop'); toggleMobileMenu()" class="text-4xl font-black rainbow-text">DO'KON</a>
+        <a href="#" onclick="showPage('contact'); toggleMobileMenu()" class="text-4xl font-black rainbow-text">KONTAKT</a>
+    </div>
+
+    <!-- MAIN CONTENT -->
+    <main id="main-content" class="pt-24">
+        
+        <!-- HOME PAGE -->
+        <div id="page-home" class="page-content page-transition">
+            <section class="relative h-[90vh] flex items-center justify-center px-6 overflow-hidden">
+                <div class="absolute inset-0 bg-[url('https://images.unsplash.com/photo-1574629810360-7efbbe195018?q=80&w=2093')] bg-cover bg-center scale-110">
+                    <div class="absolute inset-0 bg-gradient-to-t from-[#020202] via-[#020202]/40 to-transparent"></div>
+                </div>
+                <div class="relative z-10 text-center">
+                    <h2 class="rainbow-text font-sync text-lg tracking-[1.5rem] mb-8 uppercase font-bold">Infinite Power</h2>
+                    <h1 class="text-7xl md:text-[12rem] font-black mb-12 italic tracking-tighter leading-none uppercase">
+                        CRISTIANO <br><span class="rainbow-text">RONALDO</span>
+                    </h1>
+                    <div class="flex flex-wrap justify-center gap-8">
+                        <button onclick="showPage('media')" class="rainbow-border text-white px-16 py-6 font-black uppercase tracking-widest hover:scale-110 transition-all duration-500">Galereya</button>
+                        <button onclick="showPage('career')" class="bg-white text-black px-16 py-6 font-black uppercase tracking-widest hover:bg-transparent hover:text-white border border-white transition-all duration-500">Tarix</button>
+                    </div>
+                </div>
+            </section>
+
+            <section class="py-32 max-w-7xl mx-auto px-6">
+                <div class="grid grid-cols-1 lg:grid-cols-2 gap-20 items-center">
+                    <div class="space-y-10">
+                        <h3 class="text-6xl font-black leading-tight italic">DUNYO <span class="rainbow-text">QIROLI</span></h3>
+                        <p class="text-zinc-400 text-xl leading-relaxed font-light">
+                            "Mening qonimda g'alaba bor. Men shunchaki o'ynamayman, men tarix yozaman."
+                        </p>
+                        <div class="inline-block p-10 rainbow-border rounded-[40px] glass-card">
+                            <div class="text-8xl font-black rainbow-text">910+</div>
+                            <div class="uppercase text-sm tracking-[0.5em] mt-4 font-bold text-white/50">Rasmiy Gollar</div>
+                        </div>
+                    </div>
+                    <div class="relative">
+                        <div class="absolute -inset-4 bg-gradient-to-r from-red-500 via-blue-500 to-green-500 rounded-[50px] blur-2xl opacity-20 animate-pulse"></div>
+                        <img src="https://images.unsplash.com/photo-1540747913346-19e32dc3e97e?q=80&w=1973" class="relative rounded-[50px] w-full h-[600px] object-cover border border-white/10" alt="CR7 Hero">
+                    </div>
+                </div>
+            </section>
+        </div>
+
+        <!-- CAREER PAGE -->
+        <div id="page-career" class="page-content hidden page-transition">
+            <section class="py-32 px-6 max-w-7xl mx-auto">
+                <h2 class="text-8xl font-black italic rainbow-text mb-24 text-center">EVOLYUTSIYA</h2>
+                
+                <div class="space-y-40">
+                    <div class="flex flex-col lg:flex-row gap-20 items-center">
+                        <div class="w-full lg:w-1/2 group">
+                            <div class="relative overflow-hidden rounded-[60px] rainbow-border">
+                                <img src="https://cdn.dribbble.com/userupload/14408674/file/original-6cfeb53a3d2bbac65c15df8c1590a31e.jpg?resize=752x&vertical=center" class="w-full grayscale group-hover:grayscale-0 transition duration-700" alt="Sporting">
+                            </div>
+                        </div>
+                        <div class="w-full lg:w-1/2 space-y-8">
+                            <div class="text-4xl font-black rainbow-text">2002 - THE BEGINNING</div>
+                            <h3 class="text-6xl font-black uppercase italic">SPORTING CP</h3>
+                            <p class="text-zinc-400 text-lg leading-relaxed">Yosh iqtidorning dunyo sahnasiga ilk qadamlari. Manchester Yunaytedga qarshi o'yin barcha gigantlar e'tiborini tortdi.</p>
+                            <div class="flex gap-6">
+                                <div class="glass-card px-8 py-4 rounded-full font-bold">31 O'yin</div>
+                                <div class="glass-card px-8 py-4 rounded-full font-bold">5 Gol</div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="flex flex-col lg:flex-row-reverse gap-20 items-center">
+                        <div class="w-full lg:w-1/2 group">
+                            <div class="relative overflow-hidden rounded-[60px] rainbow-border">
+                                <img src="https://images.unsplash.com/photo-1518091043644-c1d4457512c6?q=80&w=1931" class="w-full grayscale group-hover:grayscale-0 transition duration-700" alt="Real Madrid">
+                            </div>
+                        </div>
+                        <div class="w-full lg:w-1/2 space-y-8 text-right">
+                            <div class="text-4xl font-black rainbow-text">2009 - THE GOLDEN ERA</div>
+                            <h3 class="text-6xl font-black uppercase italic">REAL MADRID</h3>
+                            <p class="text-zinc-400 text-lg leading-relaxed">Tarixdagi eng buyuk to'purar davri. 438 o'yinda 450 gol. U "Qirollik klubi"ni qayta kashf qildi.</p>
+                            <div class="flex gap-6 justify-end">
+                                <div class="glass-card px-8 py-4 rounded-full font-bold">4 UCL Titles</div>
+                                <div class="glass-card px-8 py-4 rounded-full font-bold">4 Ballon d'Or</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </div>
+
+        <!-- MEDIA GALLERY PAGE -->
+        <div id="page-media" class="page-content hidden page-transition">
+            <section class="py-32 px-6">
+                <div class="max-w-7xl mx-auto">
+                    <div class="flex flex-col md:flex-row justify-between items-end mb-24 gap-10">
+                        <h2 class="text-8xl font-black italic leading-none">THE <br><span class="rainbow-text">GALLERY</span></h2>
+                        <div class="flex flex-wrap gap-4">
+                            <button class="rainbow-border px-10 py-3 rounded-full text-sm font-black uppercase tracking-widest">Hammasi</button>
+                            <button class="glass-card px-10 py-3 rounded-full text-sm font-black uppercase tracking-widest hover:bg-white hover:text-black transition">Gollar</button>
+                            <button class="glass-card px-10 py-3 rounded-full text-sm font-black uppercase tracking-widest hover:bg-white hover:text-black transition">Hayot</button>
+                        </div>
+                    </div>
+
+                    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8" id="photo-grid">
+                        <!-- Rasmlar JS orqali -->
+                    </div>
+
+                    <div class="mt-40 relative group cursor-pointer overflow-hidden rounded-[60px] rainbow-border">
+                        <div class="aspect-video w-full flex items-center justify-center relative">
+                            <img src="https://images.unsplash.com/photo-1574629810360-7efbbe195018?q=80&w=2093" class="absolute inset-0 w-full h-full object-cover opacity-30 group-hover:scale-110 transition duration-1000" alt="Video">
+                            <div class="relative z-10 text-center">
+                                <div class="w-32 h-32 siuu-btn rounded-full flex items-center justify-center mb-10 mx-auto">
+                                    <i class="fas fa-play text-4xl ml-2"></i>
+                                </div>
+                                <h3 class="text-5xl font-black italic rainbow-text uppercase">CR7: The Greatest Movie</h3>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </div>
+
+        <!-- SHOP PAGE -->
+        <div id="page-shop" class="page-content hidden page-transition">
+            <section class="py-32 px-6 max-w-7xl mx-auto">
+                <h2 class="text-7xl font-black italic mb-20 text-center uppercase tracking-tighter">CR7 <span class="rainbow-text">Exclusive</span></h2>
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-12">
+                    <div class="group rainbow-border rounded-[40px] p-8 glass-card hover:-translate-y-4 transition-all duration-500">
+                        <div class="h-96 bg-black/50 rounded-3xl flex items-center justify-center mb-8 overflow-hidden">
+                            <img src="https://www.timeoutriyadh.com/cloud/timeoutriyadh/2023/01/02/image.jpeg" class="w-full h-full object-cover group-hover:scale-110 transition duration-700">
+                        </div>
+                        <h4 class="text-2xl font-black uppercase italic mb-2">Al-Nassr Jersey</h4>
+                        <div class="flex justify-between items-center mt-6">
+                            <span class="rainbow-text font-black text-3xl">$199.00</span>
+                            <button class="bg-white text-black px-8 py-3 rounded-full font-black text-xs hover:rainbow-text transition">BUY NOW</button>
+                        </div>
+                    </div>
+
+                    <div class="group rainbow-border rounded-[40px] p-8 glass-card hover:-translate-y-4 transition-all duration-500">
+                        <div class="h-96 bg-black/50 rounded-3xl flex items-center justify-center mb-8 overflow-hidden">
+                            <img src="https://thumblr.uniid.it/product/251920/417f6a959087.jpg" class="w-full h-full object-cover group-hover:scale-110 transition duration-700">
+                        </div>
+                        <h4 class="text-2xl font-black uppercase italic mb-2">CR7 Gold Cleats</h4>
+                        <div class="flex justify-between items-center mt-6">
+                            <span class="rainbow-text font-black text-3xl">$349.00</span>
+                            <button class="bg-white text-black px-8 py-3 rounded-full font-black text-xs">BUY NOW</button>
+                        </div>
+                    </div>
+
+                    <div class="group rainbow-border rounded-[40px] p-8 glass-card hover:-translate-y-4 transition-all duration-500">
+                        <div class="h-96 bg-black/50 rounded-3xl flex items-center justify-center mb-8 overflow-hidden">
+                            <img src="https://www.fportugal.com/temp/JPG_960613ed1e9c01b4243cfd44b1701cab.png" class="w-full h-full object-cover group-hover:scale-110 transition duration-700">
+                        </div>
+                        <h4 class="text-2xl font-black uppercase italic mb-2">Signed Final Ball</h4>
+                        <div class="flex justify-between items-center mt-6">
+                            <span class="rainbow-text font-black text-3xl">$599.00</span>
+                            <button class="bg-white text-black px-8 py-3 rounded-full font-black text-xs">BUY NOW</button>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </div>
+
+        <!-- CONTACT PAGE -->
+        <div id="page-contact" class="page-content hidden page-transition">
+            <section class="py-32 px-6 max-w-5xl mx-auto">
+                <div class="rainbow-border p-1 lg:p-2 rounded-[60px]">
+                    <div class="bg-black p-12 lg:p-24 rounded-[58px] text-center space-y-12">
+                       <a href="tor.html"> <h2 class="text-7xl font-black italic rainbow-text">BOG'LANISH</h2></a>
+                        <p class="text-zinc-500 text-xl font-light">Eksklyuziv hamkorlik va media so'rovlar uchun quyidagi portal orqali xabar yuboring.</p>
+                        <form class="space-y-8 text-left">
+                            <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+                                <input type="text" class="bg-zinc-900 border border-white/10 p-6 rounded-3xl w-full focus:outline-none focus:border-red-500 transition" placeholder="To'liq ismingiz">
+                                <input type="email" class="bg-zinc-900 border border-white/10 p-6 rounded-3xl w-full focus:outline-none focus:border-blue-500 transition" placeholder="Email manzilingiz">
+                            </div>
+                            <textarea class="bg-zinc-900 border border-white/10 p-6 rounded-3xl w-full focus:outline-none focus:border-green-500 transition" rows="6" placeholder="Sizning xabaringiz..."></textarea>
+                            <button type="button" class="w-full siuu-btn py-6 rounded-3xl font-black text-black uppercase tracking-[0.5em] hover:scale-[1.02] transition-all">YUBORISH</button>
+                        </form>
+                    </div>
+                </div>
+            </section>
+        </div>
+
+    </main>
+
+    <!-- FOOTER -->
+    <footer class="bg-black py-40 border-t border-white/10">
+        <div class="max-w-7xl mx-auto px-6 text-center">
+            <h3 class="text-9xl md:text-[15rem] font-sync font-black opacity-10 rainbow-text mb-20">CR7</h3>
+            <div class="flex justify-center space-x-12 mb-20">
+                <a href="https://www.youtube.com/@Lola-player" class="text-4xl hover:rainbow-text transition duration-500"><i class="fab fa-instagram"></i></a>
+                <a href="https://www.youtube.com/@Lola-player" class="text-4xl hover:rainbow-text transition duration-500"><i class="fab fa-twitter"></i></a>
+                <a href="https://www.youtube.com/@Lola-player" class="text-4xl hover:rainbow-text transition duration-500"><i class="fab fa-facebook"></i></a>
+                <a href="https://www.youtube.com/@Lola-player" class="text-4xl hover:rainbow-text transition duration-500"><i class="fab fa-youtube"></i></a>
+            </div>
+            <p class="text-[10px] text-zinc-700 font-black tracking-[1rem] uppercase">© 2025 THE RAINBOW GOAT ARCHIVE. SIUUU!</p>
+        </div>
+    </footer>
+
+    <!-- SIUUU! Button -->
+    <button onclick="playSiuEffect()" class="siuu-btn fixed bottom-10 right-10 w-28 h-28 rounded-full z-[120] flex flex-col items-center justify-center font-black italic tracking-tighter hover:scale-110 active:scale-90 transition border-4 border-white/20 shadow-2xl">
+        <span class="text-[10px] text-black uppercase tracking-widest font-black">GOAT</span>
+        <span class="text-3xl text-black leading-none font-black">SIUUU!</span>
+    </button>
+
+    <script>
+        function showPage(pageId) {
+            document.querySelectorAll('.page-content').forEach(page => page.classList.add('hidden'));
+            document.querySelectorAll('.nav-link').forEach(link => link.classList.remove('active-link'));
+
+            const targetPage = document.getElementById('page-' + pageId);
+            targetPage.classList.remove('hidden');
+            
+            const activeNav = document.getElementById('nav-' + pageId);
+            if(activeNav) activeNav.classList.add('active-link');
+
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        function toggleMobileMenu() {
+            document.getElementById('mobileMenu').classList.toggle('hidden');
+        }
+
+        const images = [
+            'https://images.unsplash.com/photo-1540747913346-19e32dc3e97e',
+            'https://www.gazeta.uz/media/img/2021/01/OrBDq116112092770781_b.jpg',
+            'https://images.unsplash.com/photo-1518091043644-c1d4457512c6',
+            'https://images.unsplash.com/photo-1574629810360-7efbbe195018',
+            'https://images-cdn.ubuy.co.id/64b691809c8f6f55987707bf-prints-for-me-cristiano-ronaldo-real.jpg',
+            'https://i.pinimg.com/564x/c3/91/d2/c391d2419be6b2ddcf59f78f061974ae.jpg',
+            'https://images-fe.ssl-images-amazon.com/images/I/814hdR-LMdL._AC_UL495_SR435,495_.jpg',
+            'https://www.shutterstock.com/image-photo/villarreal-spain-february-26-7-600nw-597781709.jpg',
+            'https://avatars.mds.yandex.net/i?id=b485268ed6460de841628ad057ed151c72ac148b-16464223-images-thumbs&n=13',
+            'https://images.unsplash.com/photo-1579952363873-27f3bade9f55',
+            'https://images.unsplash.com/photo-1551958219-acbc608c6377',
+            'https://m.media-amazon.com/images/I/61YIdKEH1UL._AC_UF894,1000_QL80_.jpg'
+        ];
+
+        const grid = document.getElementById('photo-grid');
+        images.forEach((url, index) => {
+            const item = document.createElement('div');
+            item.className = 'img-grid-item rainbow-border';
+            if(index % 3 === 0) item.classList.add('md:col-span-2', 'md:aspect-video');
+            item.innerHTML = `<img src="${url}?q=80&w=1200&auto=format&fit=crop" alt="CR7 Media">`;
+            grid.appendChild(item);
+        });
+
+        function playSiuEffect() {
+            // Screen Flash Rainbow
+            const flash = document.createElement('div');
+            flash.className = 'fixed inset-0 z-[200] pointer-events-none opacity-40';
+            flash.style.background = 'linear-gradient(to right, red, orange, yellow, green, blue, indigo, violet)';
+            flash.style.backgroundSize = '400% 400%';
+            flash.style.animation = 'rainbow_animation 0.5s linear infinite';
+            document.body.appendChild(flash);
+            setTimeout(() => flash.remove(), 400);
+
+            // Floating Massive Text
+            const siuuText = document.createElement('div');
+            siuuText.className = 'fixed top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 z-[210] font-sync font-black text-[15vw] italic rainbow-text select-none pointer-events-none drop-shadow-[0_0_50px_rgba(255,255,255,0.5)]';
+            siuuText.innerText = 'SIUUUUU!';
+            document.body.appendChild(siuuText);
+            
+            siuuText.animate([
+                { transform: 'translate(-50%, -50%) scale(0.2) rotate(-20deg)', opacity: 0 },
+                { transform: 'translate(-50%, -50%) scale(1.1) rotate(0deg)', opacity: 1, offset: 0.1 },
+                { transform: 'translate(-50%, -150%) scale(1) rotate(10deg)', opacity: 0 }
+            ], { duration: 1200, easing: 'ease-out' });
+
+            setTimeout(() => siuuText.remove(), 1200);
+        }
+
+        window.onload = () => showPage('home');
+    </script>
+</body>
+</html>
